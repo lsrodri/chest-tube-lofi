@@ -454,7 +454,7 @@
     /* =========================================================================
        1. COMPLETE 10-STEP CLINICAL DATASET (BÜLAU CHEST TUBE INSERTION)
        ========================================================================= */
-    const STEPS_DATA = [
+const STEPS_DATA = [
       {
         stepNumber: 1,
         shortTitle: "Select & Prepare Drainage Tube",
@@ -473,8 +473,6 @@
             label: "Q1.1: Tube & Trocar State",
             questionText: "Look at the drainage tube you selected: how is the inner metal trocar currently positioned?",
             gateBadge: "HARD BLOCK: FIX BEFORE PROCEEDING",
-            riskText: "Inserting a chest tube with a trocar is obsolete and risks fatal perforation of the lung, heart, liver, or spleen; selecting too thin a drain fails to evacuate a hemothorax.",
-            fixText: "Completely pull out and discard the metal trocar, verify appropriate tube caliber/length against the thorax, and re-verify before proceeding.",
             options: [
               {
                 text: "The trocar has been completely pulled out and set aside; only the flexible tube with intact side holes remains.",
@@ -484,17 +482,23 @@
               {
                 text: "The trocar is pulled back a few centimeters so the soft tip is free, but the metal rod remains inside the tube to stiffen it.",
                 isOptimal: false,
-                category: "Partial Trocar Error"
+                category: "Partial Trocar Error",
+                riskText: "Even when partially retracted, an internal metal trocar creates a rigid spear that can slip forward or force the drain straight through lung parenchyma, heart, diaphragm, liver, or spleen instead of following the intrapleural plane.",
+                fixText: "Pull the metal trocar completely out of the chest tube and set it aside so only the flexible drain remains."
               },
               {
                 text: "The trocar is still fully inserted up to the tip of the drain.",
                 isOptimal: false,
-                category: "Critical Trocar Hazard"
+                category: "Critical Trocar Hazard",
+                riskText: "Inserting a chest tube with a seated metal trocar is obsolete and carries a high risk of fatal perforation of the lung, heart, great vessels, liver, or spleen.",
+                fixText: "Completely pull out and discard the metal trocar from the tube before clamping the forceps or approaching the thorax."
               },
               {
                 text: "The trocar is removed, but I selected a thin-caliber drain despite suspecting a hemothorax (or did not estimate insertion depth against the chest).",
                 isOptimal: false,
-                category: "Caliber / Length Estimation Error"
+                category: "Caliber / Length Estimation Error",
+                riskText: "Too narrow a drain clogs quickly with blood clots and fails to evacuate a hemothorax; skipping external depth estimation increases the risk of leaving side holes outside the pleura or over-inserting into mediastinal structures.",
+                fixText: "Switch to an appropriately sized large-bore drain for a suspected hemothorax and hold the tube along the thorax from the incision site toward the target region to note your target centimeter mark."
               }
             ]
           },
@@ -503,8 +507,6 @@
             label: "Q1.2: Forceps Clamping Position",
             questionText: "Where and how are the dressing forceps (Kornzange) clamped onto the drain in your dominant hand?",
             gateBadge: "HARD BLOCK: FIX BEFORE PROCEEDING",
-            riskText: "Clamping directly at the tip damages the drain and prevents fingertip-to-drain contact in Step 8, while a loose or tilted grip causes the forceps to slip during insertion.",
-            fixText: "Unclamp and re-clamp the dressing forceps firmly and flush ~1 cm behind the drainage tip in your dominant hand.",
             options: [
               {
                 text: "Clamped firmly 1 cm behind the tip so the soft tip protrudes, with the jaws flush so they barely widen the tube's profile.",
@@ -514,17 +516,23 @@
               {
                 text: "Clamped 3–4 cm behind the tip, leaving a long floppy section of tubing ahead of the forceps.",
                 isOptimal: false,
-                category: "Over-Protrusion Error"
+                category: "Over-Protrusion Error",
+                riskText: "A long unsupported tip bends or kinks against tissue layers during insertion, causing you to lose tactile tip-to-fingertip rendezvous and directional control in Step 8.",
+                fixText: "Unclamp the dressing forceps and re-clamp firmly ~1 cm behind the drainage tip so only a short, controllable 1 cm soft tip protrudes."
               },
               {
                 text: "Clamped directly across the very tip of the drainage tube so nothing protrudes past the metal jaws.",
                 isOptimal: false,
-                category: "Tip-Flush Clamping Error"
+                category: "Tip-Flush Clamping Error",
+                riskText: "Clamping directly across the tip crushes or damages the drain, leads with hard metal jaws (risking parenchymal injury), and prevents soft tip-to-fingertip contact in Step 8.",
+                fixText: "Release the forceps and re-clamp firmly ~1 cm proximal to the tip so 1 cm of soft tubing extends beyond the jaws."
               },
               {
                 text: "Clamped 1 cm behind the tip, but the forceps sit loosely or at a tilted angle that widens the cross-section.",
                 isOptimal: false,
-                category: "Loose / Tilted Grip Error"
+                category: "Loose / Tilted Grip Error",
+                riskText: "A tilted grip widens the combined instrument-tube profile and traumatizes the intercostal tract, while a loose grip lets the tube slip off the forceps mid-insertion.",
+                fixText: "Open the forceps, align the jaws flush and parallel along the tube axis 1 cm behind the tip, and lock the ratchet firmly."
               }
             ]
           }
@@ -548,8 +556,6 @@
             label: "Q2.1: Anatomical Landmarking",
             questionText: "How did you determine the incision site within the Triangle of Safety?",
             gateBadge: "CONSUMABLE PAD WARNING / LANDMARK FIX",
-            riskText: "Orienting by the nipple is unreliable and often places access too low (caudal), risking injury to the diaphragm, liver (right), or spleen (left).",
-            fixText: "Re-measure one hand-width below the axilla (4th/5th ICS). If you already cut too low on the simulator pad, make a new incision at the correct 4th/5th ICS if pad space permits.",
             options: [
               {
                 text: "Palpated the lateral edge of the pectoralis major and anterior edge of the latissimus dorsi, placing the site at the 4th/5th ICS (one patient hand-width below the axilla).",
@@ -559,17 +565,23 @@
               {
                 text: "Aligned the incision horizontally with the nipple (mamillary line) without measuring a hand-width below the axilla.",
                 isOptimal: false,
-                category: "Mamillary Line Orientation Error"
+                category: "Mamillary Line Orientation Error",
+                riskText: "Nipple position varies significantly with body habitus and breast anatomy; orienting by the mamillary line frequently places access too low (caudal), risking injury to the diaphragm, liver (right), or spleen (left).",
+                fixText: "Re-landmark using fixed boundaries—palpate the lateral border of the pectoralis major and anterior border of the latissimus dorsi, and measure one patient hand-width below the axilla (4th/5th ICS). If you already cut too low on the simulator pad, make a new incision at the correct 4th/5th ICS if pad space permits."
               },
               {
                 text: "Placed the incision lower on the chest wall (6th/7th ICS, near the costal margin).",
                 isOptimal: false,
-                category: "Caudal Placement Error"
+                category: "Caudal Placement Error",
+                riskText: "Entering at the 6th/7th ICS risks penetrating below the dome of the diaphragm into the peritoneal cavity, causing life-threatening laceration of the liver or spleen.",
+                fixText: "Re-measure one patient hand-width below the axilla to locate the 4th/5th ICS within the Triangle of Safety. If you already incised at the 6th/7th ICS on the simulator pad, create a corrected incision at the 4th/5th ICS if pad space permits."
               },
               {
                 text: "Applied the fenestrated drape first without pressing a skin mark beforehand, and estimated the rib space through the drape window.",
                 isOptimal: false,
-                category: "Unmarked Draping Orientation Loss"
+                category: "Unmarked Draping Orientation Loss",
+                riskText: "Draping hides the axilla, pectoralis major, and latissimus dorsi, causing spatial drift outside the Triangle of Safety toward abdominal organs, breast tissue, or major axillary vessels.",
+                fixText: "Lift or adjust the drape to re-palpate the full Triangle of Safety, press a clear indentation mark at the 4th/5th ICS before re-draping, and verify the site before cutting (or re-incise at the verified 4th/5th ICS if already misplaced)."
               }
             ]
           },
@@ -578,8 +590,6 @@
             label: "Q2.2: Incision Depth & Sharps Safety",
             questionText: "Inspect your skin incision and your work area: what is the depth, length, and scalpel status?",
             gateBadge: "HARD BLOCK: SHARPS & INCISION CHECK",
-            riskText: "Transecting muscle with a scalpel causes severe bleeding, while an incision under 4 cm prevents the opposing-motion finger swap in Step 6.",
-            fixText: "Extend the skin/subcutis incision to a full 4–5 cm if too short, and place the scalpel safely on the instrument tray before proceeding.",
             options: [
               {
                 text: "The incision is 4–5 cm long parallel to the rib through the cutis and subcutis down to the muscle surface, and the scalpel is safely set down.",
@@ -589,17 +599,23 @@
               {
                 text: "The incision is only 1.5–2 cm long (too tight to fit both a finger and an instrument simultaneously).",
                 isOptimal: false,
-                category: "Incision Too Short Error"
+                category: "Incision Too Short Error",
+                riskText: "An incision under 4 cm restricts access and prevents the simultaneous opposing-motion swap in Step 6 (opened scissors and index finger), increasing the risk of losing the pleural tract or tearing tissue.",
+                fixText: "Extend the skin and subcutis incision along the rib course to a full 4–5 cm, then place the scalpel safely on the instrument tray."
               },
               {
                 text: "The scalpel cut deeply through the intercostal muscle fibers rather than stopping at the subcutis.",
                 isOptimal: false,
-                category: "Sharp Muscle Transection Error"
+                category: "Sharp Muscle Transection Error",
+                riskText: "Transecting intercostal muscle sharply with a scalpel causes severe muscular bleeding and risks lacerating the intercostal neurovascular bundle or underlying pleura and lung.",
+                fixText: "Stop using the scalpel immediately and set it safely on the instrument tray; use strictly blunt dissection with curved Metzenbaum scissors for all deeper muscle layers."
               },
               {
                 text: "The incision is 4–5 cm through the subcutis, but the scalpel is still in my hand or resting loose on the drape.",
                 isOptimal: false,
-                category: "Sharps Safety Hazard"
+                category: "Sharps Safety Hazard",
+                riskText: "Holding an exposed scalpel or leaving it loose on the drape creates an immediate sharps injury hazard to the patient, the clinician, or assisting staff and risks puncturing sterile gloves.",
+                fixText: "Place the scalpel safely in the designated sharps zone on the instrument tray before picking up the Metzenbaum scissors."
               }
             ]
           }
@@ -623,8 +639,6 @@
             label: "Q3.1: Scissor Curve & Blunt Dissection",
             questionText: "How did you advance the curved Metzenbaum scissors through the muscle layer toward the rib?",
             gateBadge: "REVERSIBLE KINEMATIC FIX",
-            riskText: "Sharp cutting causes muscular bleeding, and advancing without rib contact risks premature uncontrolled pleural entry.",
-            fixText: "Orient the convex curve cranially, keep the blades closed to avoid cutting muscle, and tap the closed tips directly against the middle of the rib.",
             options: [
               {
                 text: "Used blunt dissection with the curved scissor tips pointing cranially (convexity upward) until feeling bony contact near the middle of the rib.",
@@ -634,17 +648,23 @@
               {
                 text: "Bluntly dissected down to the rib, but held the scissors with the curve pointing caudally (downward toward the lower rib edge).",
                 isOptimal: false,
-                category: "Inverted Scissor Curve Error"
+                category: "Inverted Scissor Curve Error",
+                riskText: "Orienting the scissor curve caudally steers the tips toward the lower (inferior) rib margin, putting the intercostal neurovascular bundle in the costal groove at direct risk of injury.",
+                fixText: "Withdraw slightly, rotate the Metzenbaum scissors so the convex curve points cranially (upward), and re-establish closed-tip contact on the middle of the rib."
               },
               {
                 text: "Used snipping/cutting motions with the scissor blades to sever the muscle fibers down to the rib.",
                 isOptimal: false,
-                category: "Sharp Muscle Cutting Error"
+                category: "Sharp Muscle Cutting Error",
+                riskText: "Cutting muscle fibers sharply causes muscular hemorrhage, increases tissue trauma, and risks severing the intercostal neurovascular bundle or underlying pleura.",
+                fixText: "Stop snipping immediately; dissect strictly by blunt spreading (insert closed, spread open, withdraw open) with the convex curve pointing cranially until the closed tips contact the middle of the rib."
               },
               {
                 text: "Pushed through the tissue without clearly feeling the hard surface of the rib with the scissor tips.",
                 isOptimal: false,
-                category: "Missing Rib Contact Error"
+                category: "Missing Rib Contact Error",
+                riskText: "Advancing without tactile rib contact removes your anatomical depth and height landmark, risking premature uncontrolled pleural entry or striking the neurovascular bundle beneath the overlying rib.",
+                fixText: "Keep the blades closed with the convex curve pointing cranially and probe gently until you distinctly feel hard bony contact on the middle of the rib before gliding upward."
               }
             ]
           },
@@ -653,8 +673,6 @@
             label: "Q3.2: Target Rib Margin",
             questionText: "After contacting the rib, where did you glide the closed scissor tips to prepare for pleural entry?",
             gateBadge: "HARD BLOCK: NEUROVASCULAR PROTECTION",
-            riskText: "Entering at the lower edge of a rib—or too far cranially against the rib above—lacerates the intercostal neurovascular bundle sitting in the inferior costal groove.",
-            fixText: "Keep the scissors closed, locate the middle of the rib surface again, and glide strictly onto its upper (superior) bony edge.",
             options: [
               {
                 text: "Glided cranially over the bone surface until resting directly on the upper (superior) edge of the rib.",
@@ -664,12 +682,16 @@
               {
                 text: "Slid downward to rest along the lower (inferior) edge of the rib.",
                 isOptimal: false,
-                category: "Lower Rib Edge Hazard"
+                category: "Lower Rib Edge Hazard",
+                riskText: "The intercostal vein, artery, and nerve sit in the costal groove directly along the lower (inferior) edge of the rib; entering here risks severe arterial hemorrhage and intercostal nerve injury.",
+                fixText: "Keep the scissors closed, return to the middle surface of the rib, and glide cranially (upward) until the closed tips rest directly on the upper (superior) bony edge of that rib."
               },
               {
                 text: "Pushed well above the upper edge of the rib, right against the underside of the overlying rib.",
                 isOptimal: false,
-                category: "Overlying Rib Costal Groove Hazard"
+                category: "Overlying Rib Costal Groove Hazard",
+                riskText: "Pressing against the underside of the overlying rib puts your scissor tips directly into that upper rib's inferior costal groove, risking laceration of its intercostal neurovascular bundle.",
+                fixText: "Pull back onto the middle surface of the lower target rib, then glide just over its upper (superior) edge so your entry point stays immediately above the lower rib and well clear of the rib above."
               }
             ]
           }
@@ -693,8 +715,6 @@
             label: "Q4.1: Bimanual Depth Control & Perforation",
             questionText: "How did you hold and advance the closed Metzenbaum scissors to perforate the parietal pleura?",
             gateBadge: "POSTURAL RESET / DEPTH STOP GATE",
-            riskText: "A one-handed approach without depth limitation risks plunging deeply into the thorax upon loss of resistance, injuring the lung, heart, or great vessels.",
-            fixText: "Place your non-dominant hand firmly against the scissor shaft near the skin as a physical depth guard, and advance with controlled wrist twists until resistance gives way.",
             options: [
               {
                 text: "Braced the scissor shaft with my non-dominant hand as a depth stop and pushed from the wrist with slight twisting movements until feeling a loss of resistance.",
@@ -704,17 +724,23 @@
               {
                 text: "Pushed the scissors forward using only my dominant hand while my non-dominant hand rested elsewhere.",
                 isOptimal: false,
-                category: "Unbraced One-Handed Plunge Risk"
+                category: "Unbraced One-Handed Plunge Risk",
+                riskText: "A one-handed push without a physical depth stop causes the scissors to plunge deeply into the thorax upon sudden loss of resistance, risking fatal injury to the lung, heart, or great vessels.",
+                fixText: "Reset to a bimanual grip—brace the scissor shaft firmly near the skin with your non-dominant hand as a physical depth guard, and advance from the dominant wrist with slight twisting movements until resistance gives way."
               },
               {
                 text: "Perforated the pleura with the scissor blades partially open or cutting rather than closed and twisting.",
                 isOptimal: false,
-                category: "Open-Blade Perforation Error"
+                category: "Open-Blade Perforation Error",
+                riskText: "Perforating with open or cutting blades creates an uncontrolled jagged opening and risks lacerating adherent lung parenchyma, intercostal vessels, or the diaphragm.",
+                fixText: "Close the Metzenbaum blades completely (convex curve cranial), brace bimanually at skin level with your non-dominant hand, and confirm clean blunt intrapleural positioning before proceeding to Step 5."
               },
               {
                 text: "Applied pressure with two hands, but have not yet felt the pleura give way (no loss of resistance).",
                 isOptimal: false,
-                category: "Incomplete Pleural Penetration"
+                category: "Incomplete Pleural Penetration",
+                riskText: "Stopping short of pleural breakthrough causes you to dilate a false extrapleural pocket in Step 5, leading to extrapleural drain misplacement and failed decompression.",
+                fixText: "Keep the closed scissor tips on the upper rib margin with your non-dominant hand bracing the shaft as a depth stop, and continue controlled wrist-twisting pressure until you feel a distinct loss of resistance as the parietal pleura opens."
               }
             ]
           }
@@ -738,8 +764,6 @@
             label: "Q5.1: Pleural Dilation & Frontal Posture",
             questionText: "What happened when you dilated the pleural opening with the Metzenbaum scissors?",
             gateBadge: "REVERSIBLE KINEMATIC FIX",
-            riskText: "An opening narrower than a finger's width makes subsequent finger and drain insertion difficult and risks organ injury; ignoring missing signs leads to extrapleural misplacement.",
-            fixText: "Square your posture perpendicular to the chest wall, verify full intrapleural depth, and spread the scissor blades firmly to at least the width of your index finger.",
             options: [
               {
                 text: "Stood frontally keeping the scissors perpendicular to my body, confirmed pleural entry (hissing air / fluid), and spread the blades at least one finger's width.",
@@ -749,17 +773,23 @@
               {
                 text: "Spread the scissors only slightly (less than a finger's width) before preparing to withdraw them.",
                 isOptimal: false,
-                category: "Insufficient Dilation Width"
+                category: "Insufficient Dilation Width",
+                riskText: "An opening narrower than one finger's width blocks smooth index-finger entry in Step 6 and forces excessive pushing during drain insertion, risking tract loss or intrathoracic organ injury.",
+                fixText: "Maintain your intrapleural depth with the scissors perpendicular to your body and spread the blades firmly open to at least the full width of your index finger before withdrawing."
               },
               {
                 text: "Stood at a slanted angle or allowed the scissor tips to slip backward out of the pleura while spreading.",
                 isOptimal: false,
-                category: "Slanted Posture / Lost Depth Error"
+                category: "Slanted Posture / Lost Depth Error",
+                riskText: "Losing depth while spreading dilates only the chest wall muscle rather than the parietal pleura, leaving the pleural opening too tight and predisposing to extrapleural misplacement.",
+                fixText: "Square your posture frontally perpendicular to the chest wall, carefully re-advance the closed tips through the pleural perforation under bimanual depth control, and spread the blades open to at least one finger's width."
               },
               {
                 text: "Spread the blades in the tissue, but noticed no loss of resistance or pleural entry signs.",
                 isOptimal: false,
-                category: "Unconfirmed Extrapleural Pocket"
+                category: "Unconfirmed Extrapleural Pocket",
+                riskText: "Dilating tissue without confirmed pleural breach creates a false extrapleural pocket and guarantees an ineffective, misplaced chest tube.",
+                fixText: "Close the scissors, confirm placement on the upper rib margin, re-perform controlled bimanual perforation until you feel loss of resistance (and check for air hiss or fluid outflow), then spread to at least one finger's width."
               }
             ]
           }
@@ -783,8 +813,6 @@
             label: "Q6.1: Opposing-Motion Tract Swap",
             questionText: "How did you transition from the Metzenbaum scissors to your non-dominant index finger?",
             gateBadge: "STEP-BACK ROLLBACK REQUIRED (TO STEP 5)",
-            riskText: "Inserting the finger too late without an opposing motion loses the dissected access tract, requiring renewed dissection with bleeding risk or extrapleural misplacement.",
-            fixText: "If the foam channel collapsed on your simulator, tap 'Roll Back to Step 5' to re-insert and spread the scissors, then slide your index finger in simultaneously as the opened blades exit.",
             options: [
               {
                 text: "Pulled the opened scissors back while simultaneously sliding my non-dominant index finger into the perforation in an opposing motion, feeling smooth pleura.",
@@ -794,17 +822,23 @@
               {
                 text: "Pulled the scissors completely out of the incision first, and then tried to push my finger in afterward.",
                 isOptimal: false,
-                category: "Sequential Swap — Tract Lost"
+                category: "Sequential Swap — Tract Lost",
+                riskText: "Removing the scissors before introducing your finger allows muscle and fascial layers to shift and close the tract, requiring renewed dissection with added bleeding risk or extrapleural misplacement.",
+                fixText: "If the foam channel collapsed on the simulator and you cannot directly feel the smooth pleural opening, tap 'Roll Back to Step 5' to re-insert and spread the scissors, then slide your index finger straight in simultaneously as the opened blades exit."
               },
               {
                 text: "Closed the scissor blades inside the chest before pulling them out, causing the tract to narrow.",
                 isOptimal: false,
-                category: "Closed-Blade Withdrawal Error"
+                category: "Closed-Blade Withdrawal Error",
+                riskText: "Closing the scissor blades inside the chest pinches intercostal tissue and collapses the dilated opening before your finger can enter, risking bleeding, tissue tearing, and tract loss.",
+                fixText: "Tap 'Roll Back to Step 5' to re-dilate the pleural opening to at least one finger's width, and keep the blades spread wide open as you withdraw them in an opposing motion with your index finger."
               },
               {
                 text: "Inserted my finger, but I feel rough muscle/fascia instead of smooth pleura (or did not check for sharp rib fracture splinters).",
                 isOptimal: false,
-                category: "Extrapleural Layer Misinterpretation"
+                category: "Extrapleural Layer Misinterpretation",
+                riskText: "Feeling rough fibrous tissue indicates your finger is in an extrapleural plane (leading to misplaced drainage), and failing to palpate cautiously around fractured ribs risks lacerating your gloved finger on sharp bone splinters.",
+                fixText: "Palpate cautiously for sharp rib edges without forcing your finger through muscle, and tap 'Roll Back to Step 5' to re-confirm true intrapleural dilation before repeating the opposing-motion swap."
               }
             ]
           }
@@ -828,8 +862,6 @@
             label: "Q7.1: 360° Sweep & Finger Guide Parking",
             questionText: "What did you confirm during palpation, and where is your index finger right now?",
             gateBadge: "HARD BLOCK / TRACT ROLLBACK GATE",
-            riskText: "Omitting the 360° sweep risks placing the drain into the lung or abdomen, while removing the finger early collapses the access tract.",
-            fixText: "Re-insert your index finger (or roll back to Step 5 if the tract collapsed), verify 360° internal rib contact, and leave your finger parked inside the opening.",
             options: [
               {
                 text: "Rotated my finger 360° feeling the smooth inner rib surfaces and pleura (ruling out organ contact/adhesions), and left my finger parked inside the opening.",
@@ -839,17 +871,23 @@
               {
                 text: "Completed the 360° palpation, and then pulled my finger out of the chest wall to pick up the chest tube.",
                 isOptimal: false,
-                category: "Premature Finger Withdrawal"
+                category: "Premature Finger Withdrawal",
+                riskText: "Removing your finger early lets tissue layers shift and close the access tract, forcing blind re-entry in Step 8 and strongly increasing the risk of subcutaneous or extrapleural tunneling.",
+                fixText: "Carefully re-insert your non-dominant index finger into the pleural opening (or tap 'Roll Back to Step 5' if the tract collapsed), confirm inner rib contact, and keep your finger parked inside while picking up the clamped tube with your dominant hand."
               },
               {
                 text: "My fingertip only reached the intercostal muscles and could not sweep 360° along the inner surface of the ribs.",
                 isOptimal: false,
-                category: "Shallow Extrapleural Finger Position"
+                category: "Shallow Extrapleural Finger Position",
+                riskText: "Being unable to palpate the smooth inner surface of the ribs indicates extrapleural positioning; advancing a drain without confirmed intrapleural entry risks subcutaneous placement or undetected lung/abdominal injury.",
+                fixText: "Tap 'Roll Back to Step 5' to re-establish and dilate true intrapleural entry, re-insert your index finger via opposing motion, confirm a full 360° sweep along the inner rib surfaces, and leave your finger parked."
               },
               {
                 text: "Felt resistance/adhesions inside the cavity and pushed forcefully to break them.",
                 isOptimal: false,
-                category: "Forceful Adhesion Tearing Hazard"
+                category: "Forceful Adhesion Tearing Hazard",
+                riskText: "Forcefully tearing dense pleuropulmonary adhesions can avulse lung parenchyma, causing massive intrathoracic hemorrhage, persistent air leak, or visceral organ injury.",
+                fixText: "Stop applying force immediately. Only clear loose, filmy adhesions with gentle sweeping; if firm resistance persists, redirect gently toward an unobstructed intrapleural path (or reassess the insertion site clinically) while keeping your finger parked in the confirmed pleural opening."
               }
             ]
           }
@@ -873,8 +911,6 @@
             label: "Q8.1: Fingertip-to-Drain Rendezvous",
             questionText: "How did you introduce the clamped drainage tube into the pleural opening?",
             gateBadge: "HARD BLOCK: GUIDEWIRE FINGER CONTACT",
-            riskText: "Advancing without fingertip-to-drain contact frequently tunnels the drain into subcutaneous tissue (causing subcutaneous emphysema and tension pneumothorax).",
-            fixText: "Keep your index finger at the inner pleural opening and touch the 1 cm soft drain tip directly against your fingertip before angling or unclamping.",
             options: [
               {
                 text: "Pulled my intrapleural finger slightly back to the inner opening, advanced the forceps in my dominant hand until the 1 cm protruding drain tip touched my fingertip, and kept the forceps closed.",
@@ -884,12 +920,16 @@
               {
                 text: "Pushed the clamped drain into the incision alongside my finger without feeling direct contact between the 1 cm drain tip and my fingertip.",
                 isOptimal: false,
-                category: "Blind Insertion Without Finger Contact"
+                category: "Blind Insertion Without Finger Contact",
+                riskText: "Advancing without direct fingertip-to-drain contact frequently tunnels the drain into subcutaneous or intermuscular tissue, causing subcutaneous emphysema and failure to decompress a tension pneumothorax.",
+                fixText: "Pull the clamped drain back slightly, keep your non-dominant index finger at the inner pleural opening, and advance the forceps until you clearly feel the 1 cm soft drain tip press against your fingertip before rotating or unclamping."
               },
               {
                 text: "Pulled my finger completely out of the incision to make room for the forceps and tube.",
                 isOptimal: false,
-                category: "Missing Finger Guidewire"
+                category: "Missing Finger Guidewire",
+                riskText: "Removing your guiding finger eliminates your tactile guidewire into the pleural cavity, making blind forceps insertion highly prone to extrapleural tunneling or visceral organ perforation.",
+                fixText: "Withdraw the tube, tap 'Roll Back to Step 7' to re-insert and park your intrapleural index finger at the inner pleural opening, and then guide the 1 cm protruding drain tip directly onto your fingertip."
               }
             ]
           },
@@ -898,8 +938,6 @@
             label: "Q8.2: Directional Alignment & Unclamping",
             questionText: "How did you align the tube and when did you open the dressing forceps?",
             gateBadge: "STEP-BACK ROLLBACK / RE-CLAMP GATE",
-            riskText: "Opening the forceps before proper alignment causes subcutaneous tunneling, organ injury, or ineffective drainage direction.",
-            fixText: "If the forceps opened prematurely, withdraw the tube, re-clamp 1 cm behind the tip, guide the tip onto your intrapleural finger, rotate into alignment, and then open the forceps.",
             options: [
               {
                 text: "Kept the drain tip on my finger, rotated the forceps to aim ventro-cranially (for pneumothorax) or dorso-caudally/dorso-cranially (for hemothorax), and only then opened the forceps.",
@@ -909,12 +947,16 @@
               {
                 text: "Opened the forceps as soon as the tip entered the skin incision, before rotating into the target anatomical direction.",
                 isOptimal: false,
-                category: "Premature Forceps Release"
+                category: "Premature Forceps Release",
+                riskText: "Releasing the drain before crossing the pleural opening and aligning its trajectory leaves the flexible tube unguided inside the chest wall, causing subcutaneous tunneling, coiling, or ineffective drainage.",
+                fixText: "Withdraw the tube, re-clamp the forceps firmly 1 cm behind the tip, guide the tip back onto your parked intrapleural fingertip (tap 'Roll Back to Step 7' if you lost finger position), rotate into alignment, and only then open the forceps."
               },
               {
                 text: "Aimed the tube straight medially toward the mediastinum/heart, or aimed opposite to the clinical indication.",
                 isOptimal: false,
-                category: "Malaligned Trajectory Error"
+                category: "Malaligned Trajectory Error",
+                riskText: "Aiming directly medially risks cardiac, pericardial, or great-vessel injury, while aiming opposite the clinical indication prevents effective evacuation of air (ventro-cranial) or blood (dorso-caudal/dorso-cranial).",
+                fixText: "If the forceps are still clamped, keep the drain tip on your fingertip and rotate the forceps ventro-cranially (pneumothorax) or dorso-caudally/dorso-cranially (hemothorax) before unclamping; if already unclamped, withdraw the tube, re-clamp 1 cm behind the tip, and repeat alignment over your guiding finger."
               }
             ]
           }
@@ -938,8 +980,6 @@
             label: "Q9.1: Open Forceps Withdrawal & Feeding",
             questionText: "How did you remove the forceps and advance the chest tube?",
             gateBadge: "REVERSIBLE KINEMATIC FIX",
-            riskText: "Closing forceps during withdrawal pinches and tears intercostal tissue; pushing against resistance risks lung or mediastinal perforation.",
-            fixText: "Ensure the forceps exit open, and advance the drain gently over your guiding finger without forcing against resistance.",
             options: [
               {
                 text: "Withdrew the forceps in the opened position without pinching tissue, and fed the drain smoothly over my stationary intrapleural index finger to the target depth.",
@@ -949,12 +989,16 @@
               {
                 text: "Re-closed the forceps jaws while pulling them out, or snagged subcutaneous tissue.",
                 isOptimal: false,
-                category: "Tissue Pinching During Withdrawal"
+                category: "Tissue Pinching During Withdrawal",
+                riskText: "Closing the forceps during exit pinches and tears intercostal tissue or vessels, causing bleeding and potentially dragging the chest tube out of position.",
+                fixText: "Open the forceps jaws completely to release any snagged tissue, withdraw them smoothly while open, and confirm with your guiding finger that the tube remains aligned in the pleura before advancing it to depth."
               },
               {
                 text: "Felt strong mechanical resistance or kinking inside the cavity but continued pushing the tube forward.",
                 isOptimal: false,
-                category: "Forced Advancement Against Resistance"
+                category: "Forced Advancement Against Resistance",
+                riskText: "Pushing a chest tube against firm resistance risks kinking the lumen (blocking drainage), entering an interlobar fissure, or perforating the lung parenchyma, heart, diaphragm, or great vessels.",
+                fixText: "Stop pushing immediately, pull the tube back a few centimeters until resistance clears, confirm smooth intrapleural passage along your guiding finger, gently adjust the angle, and advance smoothly without force."
               }
             ]
           },
@@ -963,8 +1007,6 @@
             label: "Q9.2: Sentinel Side-Hole Depth Check",
             questionText: "Look at the centimeter markings on the chest tube at the skin level: where is the last side hole (sentinel eye)?",
             gateBadge: "HARD BLOCK: SENTINEL SIDE-HOLE DEPTH",
-            riskText: "A side hole resting outside or in the chest wall causes air leaks and subcutaneous emphysema, while over-insertion causes kinking, pain, or organ perforation.",
-            fixText: "Slide the tube in or out over your guiding finger until all side holes sit safely inside the pleural cavity at your target centimeter mark.",
             options: [
               {
                 text: "The tube is at the pre-estimated depth mark, and all side holes lie completely inside the thoracic cavity.",
@@ -974,12 +1016,16 @@
               {
                 text: "The last side hole is still visible outside the skin or sits within the dissected chest wall tract.",
                 isOptimal: false,
-                category: "Shallow Insertion — Side Hole Exposed"
+                category: "Shallow Insertion — Side Hole Exposed",
+                riskText: "Leaving a side hole outside the pleural cavity draws room air into the thorax (open pneumothorax) or vents pleural air into the chest wall (subcutaneous emphysema), causing persistent air leaks and drainage failure.",
+                fixText: "Keeping your guiding finger in place, gently advance the chest tube further into the pleural cavity until the skin-level centimeter mark matches your pre-estimated depth and all side holes sit completely intrathoracically."
               },
               {
                 text: "The tube was pushed in as far as it would go, well past the estimated patient depth mark.",
                 isOptimal: false,
-                category: "Excessive Insertion Depth Error"
+                category: "Excessive Insertion Depth Error",
+                riskText: "Over-insertion causes the tube to abut the mediastinum or pleural apex, leading to kinking, severe positional pain, arrhythmias, or erosion/perforation of intrathoracic organs.",
+                fixText: "Gently pull the chest tube back over your guiding finger to your pre-estimated centimeter mark at skin level while verifying that the last side hole remains completely inside the thoracic cavity."
               }
             ]
           }
@@ -1003,8 +1049,6 @@
             label: "Q10.1: Intrapleural Functional Check",
             questionText: "Before removing your finger, what functional signs did you verify in the tube?",
             gateBadge: "HARD BLOCK: FUNCTIONAL VERIFICATION",
-            riskText: "Absence of respiratory fogging or outflow indicates kinking or undetected extrapleural misplacement.",
-            fixText: "Verify with your intrapleural finger that the tube passes cleanly through the pleural perforation without kinking and check for lumen condensation.",
             options: [
               {
                 text: "Observed respiratory condensation (fogging) inside the clear tube lumen and/or expected fluid/blood outflow, while my finger confirmed smooth intrathoracic entry.",
@@ -1014,7 +1058,9 @@
               {
                 text: "Did not check for fogging/outflow, or noticed no signs of intrapleural function.",
                 isOptimal: false,
-                category: "Missing Functional Signs Overlooked"
+                category: "Missing Functional Signs Overlooked",
+                riskText: "Skipping the functional check—or ignoring absent respiratory condensation or outflow—leaves an extrapleural, kinked, or obstructed drain undetected, risking failed decompression and clinical deterioration.",
+                fixText: "Before removing your finger, palpate along the tube through the pleural perforation to rule out kinking or extrapleural looping, check the clear lumen for respiratory fogging or fluid/blood outflow, and reposition if needed."
               }
             ]
           },
@@ -1023,8 +1069,6 @@
             label: "Q10.2: Finger Withdrawal & Air-Entry Prevention",
             questionText: "How did you withdraw your guiding finger and secure the open end of the drain?",
             gateBadge: "HARD BLOCK: AIR-ENTRY & DISLOCATION CHECK",
-            riskText: "Allowing the tube to slip out exposes side holes (leakage/misplacement), and leaving the drain open during spontaneous breathing draws room air into the thorax, causing a tension pneumothorax.",
-            fixText: "Immediately clamp the drain (or attach a Heimlich valve) and verify that the centimeter depth marking at the skin did not slip outward.",
             options: [
               {
                 text: "Stabilized the tube against the chest wall with my dominant hand while sliding my finger out next to it, and immediately clamped the drain / attached a Heimlich valve.",
@@ -1034,19 +1078,23 @@
               {
                 text: "Pulled my guiding finger out without holding the tube down, causing the drain to slip outward by several centimeters.",
                 isOptimal: false,
-                category: "Tube Dislocation During Finger Withdrawal"
+                category: "Tube Dislocation During Finger Withdrawal",
+                riskText: "Outward slippage can pull the sentinel side hole into the chest wall or outside the skin, causing air leaks, subcutaneous emphysema, and loss of effective pleural drainage.",
+                fixText: "Check the skin-level centimeter mark immediately to confirm all side holes are still intrathoracic (note: in real clinical care, never blindly re-advance a contaminated external segment—re-verify target depth on the simulator), stabilize the tube firmly against the chest wall, and clamp the drain or attach a Heimlich valve."
               },
               {
                 text: "Withdrew my finger cleanly, but left the end of the chest tube unclamped and open to room air in a spontaneously breathing patient.",
                 isOptimal: false,
-                category: "Unclamped Drain — Open Pneumothorax Hazard"
+                category: "Unclamped Drain — Open Pneumothorax Hazard",
+                riskText: "An unclamped drain open to room air during spontaneous breathing draws air directly into the pleural cavity on inspiration, rapidly worsening a pneumothorax or triggering a tension pneumothorax.",
+                fixText: "Immediately clamp the distal end of the chest tube or attach a Heimlich valve (or water-seal drainage system) while keeping the tube stabilized at its verified depth mark."
               }
             ]
           }
         ]
       }
     ];
-
+    
     /* =========================================================================
        2. APPLICATION STATE & TELEMETRY STORE
        ========================================================================= */
@@ -1372,17 +1420,17 @@
           questionLabel: qObj.label,
           selectedText: chosenOpt.text,
           errorCategory: chosenOpt.category,
-          gateBadge: qObj.gateBadge,
-          riskText: qObj.riskText,
-          fixText: qObj.fixText,
-          rollbackTarget: step.rollbackTarget
+          gateBadge: chosenOpt.gateBadge || qObj.gateBadge,
+          riskText: chosenOpt.riskText || qObj.riskText || "",
+          fixText: chosenOpt.fixText || qObj.fixText || "",
+          rollbackTarget: chosenOpt.rollbackTarget !== undefined ? chosenOpt.rollbackTarget : step.rollbackTarget
         };
         appState.currentState = "D";
         logEvent("QUIZ_FAIL_REMEDIATION", `${qObj.id} Deviation [${chosenOpt.category}]: ${chosenOpt.text.substring(0, 48)}...`);
         renderCurrentState();
       }
     }
-
+    
     function retryFailedQuestion() {
       const step = STEPS_DATA[appState.currentStepIndex];
       const qObj = step.questions[appState.currentQuestionIndex];
