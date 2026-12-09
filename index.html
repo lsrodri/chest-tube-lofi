@@ -1,29 +1,3 @@
-### Exceptions & Parity Audit
-
-All 10 procedural steps, 16 diagnostic questions, and 55 answer options (16 optimal + 39 deviations) matched 1:1 between the revised English export and your German document. The following exceptions existed between `index (1).html` and the translated `.docx`, and all have been fixed in the prototype below:
-
-* **English baseline still used question-level feedback:** `index (1).html` still contained the old shared `riskText`/`fixText` per question, whereas your German `.docx` translated the revised option-level feedback. All 39 English wrong answers have been upgraded to option-level `riskText` and `fixText` so EN and DE match 1:1.
-* **UI chrome, navigation, researcher bar, and telemetry modal were untranslated:** Header pills, compact/full toggle labels, state badges, verification banners, bottom action buttons, session summary metrics, researcher utility controls, and the CSV modal were not part of the exported document. Matching German translations have been added to `UI_STRINGS`.
-* **State B canvas schematic annotations were hardcoded in English:** All procedural diagram labels inside `drawWireframeVideoSchematic()` (e.g., `PARIETAL PLEURA`, `NV Bundle (Avoid)`, `DEPTH STOP HAND`, and all 10 step animations) were missing from the `.docx`. Matching German canvas labels have been added and centered horizontally so longer German strings do not clip on the canvas.
-* **Short `demoFocus` caption vs. full 15s video description:** `index (1).html` displays a concise single-line `demoFocus` caption below the video canvas, while the `.docx` translated the longer `"Video (15-s-Demo): Zeigt..."` descriptions. Both are now stored on each step (`demoFocus` for the single-line overlay banner, matched concisely in EN and DE using your German terminology, plus the verbatim full `videoDescription` from the `.docx` in `STEPS_DATA`).
-* **Reviewer parentheticals inside German gate badges:** In Q6.1, Q7.1, Q8.1, and Q8.2, the `.docx` included the reviewer note `- Der Korrekturbildschirm enthält eine Schaltfläche „Zurück zu Schritt X“.` inside the gate badge line. Those notes were stripped from the UI badge text, and the actual State D rollback button is localized as `Zurück zu Schritt 5` / `Zurück zu Schritt 7` so it matches the exact phrasing in your German `fixText` instructions.
-* **Compact bullet numbering and optimal category label:** The `.docx` omitted `1. / 2. / 3.` prefixes on `[Kompakt]` bullets and did not list a German equivalent for the internal `"Optimal State"` category string. Numbered prefixes (`1. / 2. / 3.`) and `"Optimaler Zustand"` have been added to match English formatting.
-* **Telemetry standardization:** A `Language` column (`EN` / `DE`) and a `TOGGLE_LANGUAGE` event were added to the CSV export, while machine-readable `Event_Type` codes (`NAV_STATE_A`, `QUIZ_PASS_OPTIMAL`, etc.) remain in English so logs from English and German sessions merge cleanly.
-
-
-
----
-
-### Live Language-Switching Behavior
-
-* **Available at any point:** An `EN | DE` toggle sits in the persistent top header next to the text-density toggle and stays reachable across States A, B, C, D, and Session Summary.
-* **Zero state loss on switch:** Switching languages preserves the active step, compact/full expansion state, video timecode and playback state (redrawing the canvas in place), shuffled option order in State C (stored by option index rather than cloned strings), and the active error card in State D (resolved dynamically from step/question/option indices).
-
----
-
-### Complete Localized Prototype (`index.html`)
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -3626,5 +3600,3 @@ All 10 procedural steps, 16 diagnostic questions, and 55 answer options (16 opti
 </body>
 
 </html>
-
-```
